@@ -99,8 +99,8 @@ export const space = {
   imageFile: "/images/espaco/espaco-01.jpg",
   amenities: [
     { title: "Acessibilidade", text: "Entrada acessível a pessoas em cadeira de rodas." },
-    { title: "Casa de banho acessível", text: "Casa de banho adaptada com apoio e barras de segurança." },
-    { title: "Estacionamento", text: "Estacionamento acessível reservado." },
+    { title: "Casa de banho acessível", text: "Casa de banho acessível." },
+    { title: "Estacionamento", text: "Estacionamento acessível." },
   ] satisfies Amenity[],
 };
 
