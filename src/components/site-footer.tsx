@@ -5,7 +5,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-[#2a2a2a] bg-[#0d0d0d]" aria-label="Rodapé">
-      <div className="page-shell">
+      <div className="page-shell pb-10 pt-9 lg:pb-12 lg:pt-10">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr_1fr] lg:gap-10">
           <div>
             <BrandMark />
