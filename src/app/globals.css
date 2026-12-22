@@ -67,6 +67,26 @@
   0%,100% { transform: translate3d(-6%, -2%, 0) scale(1); opacity: .55; }
   50% { transform: translate3d(6%, 4%, 0) scale(1.08); opacity: .9; }
 }
+@keyframes hero-text-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes card-hover-lift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes gold-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 @keyframes line-drift {
   0%,100% { transform: translateX(0); opacity: .18; }
   50% { transform: translateX(28px); opacity: .38; }

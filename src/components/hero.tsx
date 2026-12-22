@@ -29,13 +29,13 @@ export function Hero() {
         height={1254}
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute -right-[10%] top-[6%] hidden h-[min(28rem,52%)] w-auto -rotate-[18deg] select-none opacity-[0.07] md:block lg:-right-[4%] lg:top-[10%] lg:h-[min(40rem,68%)] lg:opacity-[0.10] xl:right-[2%] xl:top-[12%] xl:h-[min(44rem,72%)] xl:opacity-[0.12]"
+        className="pointer-events-none absolute -right-[10%] top-[6%] hidden h-[min(28rem,52%)] w-auto -rotate-[18deg] select-none opacity-[0.07] md:block lg:-right-[4%] lg:top-[10%] lg:h-[min(40rem,68%)] lg:opacity-[0.10] lg:animate-float-slow xl:right-[2%] xl:top-[12%] xl:h-[min(44rem,72%)] xl:opacity-[0.12]"
       />
 
       <div className="page-shell relative z-10 grid w-full gap-8 pb-20 pt-28 sm:pb-24 sm:pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-12 xl:pb-28">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{hero.eyebrow}</p>
-          <h1 className="mt-5 max-w-[11ch] font-heading text-[clamp(2.6rem,7.5vw,5.35rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f5f1ea] lg:mt-6">
+          <h1 className="mt-5 max-w-[11ch] font-heading text-[clamp(2.6rem,7.5vw,5.35rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f5f1ea] lg:mt-6 animate-hero-text-fade-up">
             {hero.title}
           </h1>
           <p className="mt-5 max-w-[30rem] text-[1rem] leading-[1.85] text-[#d2cbc0] sm:text-[1.06rem] lg:mt-6">
@@ -55,7 +55,7 @@ export function Hero() {
           </p>
         </Reveal>
 
-        <Reveal className="relative hidden lg:block" delay={180}>
+        <Reveal className="relative hidden lg:block animate-card-hover-lift" delay={180}>
           <div className="relative ml-auto w-full max-w-[28rem] xl:max-w-[30rem]">
             <div className="absolute -left-5 bottom-8 top-8 w-px bg-gradient-to-b from-transparent via-[#c8a46a]/50 to-transparent" aria-hidden="true" />
             <div className="absolute -top-5 left-10 right-10 h-px bg-gradient-to-r from-transparent via-[#c8a46a]/35 to-transparent" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function Hero() {
                 <p className="text-[#bdb6aa]">Castelo Branco</p>
                 <a
                   href={site.phoneHref}
-                  className="font-medium text-[#ddd6cb] transition-colors hover:text-[#c8a46a]"
+                  className="font-medium text-[#ddd6cb] transition-colors hover:text-[#c8a46a] group-hover:-translate-y-1"
                 >
                   {site.phoneDisplay}
                 </a>
