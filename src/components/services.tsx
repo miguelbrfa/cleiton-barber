@@ -45,10 +45,12 @@ export function Services() {
                     <h3 className="font-heading text-[1.1rem] font-bold tracking-[-0.02em] text-[#1a1815]">
                       {service.name}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.84rem] text-[#5f594f]">
-                      <span className="font-semibold text-[#3d352a]">{service.price}</span>
-                      <span className="inline-flex items-center gap-2">
-                        <Clock size={13} className="text-[#8a6535]" aria-hidden="true" />
+                    <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span className="font-heading text-[1.15rem] font-bold leading-7 tracking-[-0.01em] text-[#3d352a] sm:text-[1.2rem]">
+                        {service.price}
+                      </span>
+                      <span className="inline-flex items-baseline gap-2 text-[0.84rem] text-[#5f594f]">
+                        <Clock size={13} className="translate-y-[1px] text-[#8a6535]" aria-hidden="true" />
                         <span>{service.duration}</span>
                       </span>
                     </div>
