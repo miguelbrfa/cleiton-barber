@@ -52,17 +52,17 @@ export function Contact() {
             )}
 
             <div className="mt-8 flex flex-col gap-3">
-              <ActionLink href={site.phoneHref} variant="primary" className="min-h-12 w-full">
+              <ActionLink href={site.phoneHref} variant="primary" className="h-12 w-full">
                 <Phone size={18} aria-hidden="true" />
                 <span>{contact.callLabel}</span>
               </ActionLink>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <ActionLink href={site.mapsQuery} variant="outline" external className="min-h-12 w-full gap-2">
+                <ActionLink href={site.mapsQuery} variant="outline" external className="h-12 w-full gap-2">
                   <MapPin size={18} aria-hidden="true" />
                   <span>{contact.directionsLabel}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </ActionLink>
-                <ActionLink href={site.instagram} variant="outline" external className="min-h-12 w-full gap-2">
+                <ActionLink href={site.instagram} variant="outline" external className="h-12 w-full gap-2">
                   <Instagram size={18} aria-hidden="true" />
                   <span>{contact.instagramLabel}</span>
                 </ActionLink>

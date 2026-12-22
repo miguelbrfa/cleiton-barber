@@ -29,12 +29,23 @@ type SiteNavigationContextValue = {
 const CHANGE_EVENT = "cleiton-url-change";
 let suppressScrollSyncUntil = 0;
 
+const EMPTY_URL: UrlFragment = { pref: "", hash: "" };
+let cachedUrl: UrlFragment | null = null;
+let cachedSearch = "";
+let cachedHash = "";
+
 function readUrl(): UrlFragment {
-  if (typeof window === "undefined") return { pref: "", hash: "" };
-  return {
-    pref: new URLSearchParams(window.location.search).get("pref") || "",
-    hash: window.location.hash || "",
+  if (typeof window === "undefined") return EMPTY_URL;
+  const search = window.location.search;
+  const hash = window.location.hash || "";
+  if (cachedUrl && cachedSearch === search && cachedHash === hash) return cachedUrl;
+  cachedUrl = {
+    pref: new URLSearchParams(search).get("pref") || "",
+    hash,
   };
+  cachedSearch = search;
+  cachedHash = hash;
+  return cachedUrl;
 }
 
 function subscribe(callback: () => void) {
@@ -49,7 +60,7 @@ function subscribe(callback: () => void) {
 }
 
 function getServerSnapshot(): UrlFragment {
-  return { pref: "", hash: "" };
+  return EMPTY_URL;
 }
 
 function scrollToHash(href: string, smooth: boolean) {
