@@ -26,9 +26,9 @@ export function Contact() {
 
             {summary && (
               <div className="mt-6 border border-[#3a3328] bg-[#181714] px-4 py-3" aria-live="polite">
-                <p className="text-[0.68rem] font-bold tracking-[0.14em] uppercase text-[#c8a46a]">{summary.title}</p>
-                <p className="mt-1 text-[0.92rem] text-[#f5f1ea]">{summary.lines}</p>
-                <p className="mt-1 text-[0.78rem] text-[#a8a196]">Indica esta escolha quando ligares.</p>
+                <p className="text-[0.75rem] font-bold tracking-[0.1em] uppercase text-[#c8a46a] lg:text-[0.8125rem]">{summary.title}</p>
+                <p className="mt-1 text-[0.95rem] leading-7 text-[#f5f1ea]">{summary.lines}</p>
+                <p className="mt-1 text-[0.8rem] leading-6 tracking-[0.01em] text-[#a8a196] lg:text-[0.875rem]">Indica esta escolha quando ligares.</p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2f2a23] pt-3">
                   <a
                     href={summary.href}
@@ -36,14 +36,14 @@ export function Contact() {
                       e.preventDefault();
                       navigateTo(summary.href);
                     }}
-                    className="inline-flex min-h-11 items-center text-[0.8rem] font-semibold text-[#c8a46a] underline decoration-[#c8a46a]/50 underline-offset-4 transition-colors hover:text-[#d8bc8b]"
+                    className="inline-flex min-h-11 items-center text-[0.8rem] font-semibold leading-6 tracking-[0.01em] text-[#c8a46a] underline decoration-[#c8a46a]/50 underline-offset-4 transition-colors hover:text-[#d8bc8b] lg:text-[0.875rem]"
                   >
                     Alterar escolha
                   </a>
                   <button
                     type="button"
                     onClick={clearPreference}
-                    className="inline-flex min-h-11 items-center text-[0.8rem] font-medium text-[#a8a196] underline decoration-[#a8a196]/40 underline-offset-4 transition-colors hover:text-[#f5f1ea]"
+                    className="inline-flex min-h-11 items-center text-[0.8rem] font-medium leading-6 tracking-[0.01em] text-[#a8a196] underline decoration-[#a8a196]/40 underline-offset-4 transition-colors hover:text-[#f5f1ea] lg:text-[0.875rem]"
                   >
                     Limpar preferência
                   </button>

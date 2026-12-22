@@ -38,7 +38,7 @@ export function Hero() {
               {hero.secondaryCta.label}
             </ActionLink>
           </div>
-          <p className="mt-6 flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-[#9e978d] lg:mt-7">
+          <p className="mt-6 flex items-center gap-3 text-[0.8rem] font-semibold leading-relaxed tracking-[0.1em] uppercase text-[#a8a196] lg:mt-7 lg:text-[0.875rem]">
             <span className="h-px w-8 bg-[#6a6358]" aria-hidden="true" />
             {hero.note}
           </p>

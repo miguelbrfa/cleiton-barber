@@ -82,7 +82,7 @@ export function Team() {
                       }}
                       aria-current={isSelected ? "true" : undefined}
                       variant="ghost-gold"
-                      className={`min-h-11 w-full justify-center px-4 py-2 text-[0.72rem] font-medium tracking-[0.1em] transition-colors ${
+                      className={`min-h-11 w-full justify-center gap-2 px-4 py-2 text-[0.8rem] font-medium leading-6 tracking-[0.05em] transition-colors lg:text-[0.875rem] ${
                         isSelected ? "bg-[#2a251f]" : "hover:bg-[#2a251f]"
                       }`}
                       ariaLabel={member.bookingLabel}

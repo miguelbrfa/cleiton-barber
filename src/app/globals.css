@@ -88,7 +88,11 @@
   p { text-wrap: pretty; }
   a, button { -webkit-tap-highlight-color: transparent; }
   ::selection { background: var(--color-gold); color: var(--color-gold-ink); }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #1a1815;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -194,7 +198,7 @@
   .photo-slot-label {
     font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #a9a197;
   }
-  .photo-slot-note { font-size: .72rem; color: #7f7870; line-height: 1.6; max-width: 14rem; }
+  .photo-slot-note { font-size: .75rem; color: #a9a197; line-height: 1.6; letter-spacing: .01em; max-width: 14rem; }
 
   .ambient-line {
     position: absolute; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,164,106,.55), transparent);
