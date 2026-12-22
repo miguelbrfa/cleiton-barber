@@ -1,31 +1,18 @@
-"use client";
+﻿"use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { ActionLink } from "@/components/action-link";
 import { BrandMark } from "@/components/brand-mark";
+import { usePreference } from "@/components/preference-context";
 import { nav, site } from "@/content/site";
 
 export function SiteHeader() {
+  const { hash, navigateTo, syncHash } = usePreference();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string | null>("#inicio");
   const headerRef = useRef<HTMLDivElement>(null);
-
-  const getActiveSection = useCallback(() => {
-    const headerHeight = headerRef.current?.offsetHeight ?? 80;
-    const scrollTop = window.scrollY;
-    let active: string | null = "#inicio";
-    nav.forEach((item) => {
-      const el = document.querySelector<HTMLElement>(item.href);
-      if (!el) return;
-      const top = el.offsetTop - headerHeight - 24;
-      const bottom = top + el.offsetHeight;
-      if (scrollTop >= top && scrollTop < bottom) active = item.href;
-    });
-    setActiveSection(active);
-  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -33,7 +20,17 @@ export function SiteHeader() {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         setScrolled(window.scrollY > 12);
-        getActiveSection();
+        const headerHeight = headerRef.current?.offsetHeight ?? 80;
+        const scrollTop = window.scrollY;
+        let active = "#inicio";
+        nav.forEach((item) => {
+          const el = document.querySelector<HTMLElement>(item.href);
+          if (!el) return;
+          const top = el.getBoundingClientRect().top + scrollTop - headerHeight - 24;
+          const bottom = top + el.offsetHeight;
+          if (scrollTop >= top && scrollTop < bottom) active = item.href;
+        });
+        syncHash(active);
         frame = 0;
       });
     };
@@ -43,7 +40,7 @@ export function SiteHeader() {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [getActiveSection]);
+  }, [syncHash]);
 
   useEffect(() => {
     if (!open) return;
@@ -63,28 +60,7 @@ export function SiteHeader() {
 
   const close = () => setOpen(false);
 
-  const scrollToSection = useCallback((href: string) => {
-    const el = document.querySelector<HTMLElement>(href);
-    if (!el) return;
-    const headerHeight = headerRef.current?.offsetHeight ?? 80;
-    const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced ? "auto" : "smooth" });
-  }, []);
-
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) return;
-    const el = document.querySelector<HTMLElement>(hash);
-    if (!el) return;
-    const t = window.setTimeout(() => {
-      const headerHeight = headerRef.current?.offsetHeight ?? 80;
-      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-      window.scrollTo({ top: Math.max(top, 0), behavior: "auto" });
-      setActiveSection(hash);
-    }, 60);
-    return () => window.clearTimeout(t);
-  }, []);
+  const activeSection = hash || "#inicio";
 
   return (
     <header
@@ -101,8 +77,7 @@ export function SiteHeader() {
           onClick={(e) => {
             e.preventDefault();
             close();
-            scrollToSection("#inicio");
-            setActiveSection("#inicio");
+            navigateTo("#inicio");
           }}
         >
           <BrandMark />
@@ -121,8 +96,7 @@ export function SiteHeader() {
                 }`}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection(item.href);
-                  setActiveSection(item.href);
+                  navigateTo(item.href);
                 }}
               >
                 {item.label}
@@ -132,7 +106,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden lg:block">
-          <ActionLink href={site.bookingHref} variant="primary" className="min-h-11 px-5 py-2.5">
+          <ActionLink
+            href={site.bookingHref}
+            variant="primary"
+            className="min-h-11 px-5 py-2.5"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo(site.bookingHref);
+            }}
+          >
             Marcar
           </ActionLink>
         </div>
@@ -167,8 +149,7 @@ export function SiteHeader() {
                 onClick={(e) => {
                   e.preventDefault();
                   close();
-                  scrollToSection(item.href);
-                  setActiveSection(item.href);
+                  navigateTo(item.href);
                 }}
               >
                 {item.label}
@@ -183,7 +164,7 @@ export function SiteHeader() {
               onClick={(e) => {
                 e.preventDefault();
                 close();
-                scrollToSection(site.bookingHref);
+                navigateTo(site.bookingHref);
               }}
             >
               Marcar

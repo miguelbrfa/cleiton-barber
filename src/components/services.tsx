@@ -59,7 +59,7 @@ export function Services() {
                       e.preventDefault();
                       setPreference(
                         `service:${service.name}|${service.price}|${service.duration}|${service.bookingLabel}`,
-                        { scrollToContact: true }
+                        { href: "#localizacao", scrollToTarget: true }
                       );
                     }}
                     aria-current={isSelected ? "true" : undefined}

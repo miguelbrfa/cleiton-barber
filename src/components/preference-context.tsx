@@ -4,20 +4,36 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
 
-type PreferenceContextValue = {
-  preference: string;
-  setPreference: (value: string, options?: { scrollToContact?: boolean }) => void;
+type UrlFragment = {
+  pref: string;
+  hash: string;
 };
 
-const CHANGE_EVENT = "cleiton-preference-change";
+type SiteNavigationContextValue = {
+  preference: string;
+  hash: string;
+  setPreference: (
+    value: string,
+    options?: { href?: string; scrollToTarget?: boolean }
+  ) => void;
+  navigateTo: (href: string) => void;
+  syncHash: (href: string) => void;
+};
 
-function readPreferenceFromUrl() {
-  if (typeof window === "undefined") return "";
-  return new URLSearchParams(window.location.search).get("pref") || "";
+const CHANGE_EVENT = "cleiton-url-change";
+let suppressScrollSyncUntil = 0;
+
+function readUrl(): UrlFragment {
+  if (typeof window === "undefined") return { pref: "", hash: "" };
+  return {
+    pref: new URLSearchParams(window.location.search).get("pref") || "",
+    hash: window.location.hash || "",
+  };
 }
 
 function subscribe(callback: () => void) {
@@ -31,51 +47,114 @@ function subscribe(callback: () => void) {
   };
 }
 
-function getServerSnapshot() {
-  return "";
+function getServerSnapshot(): UrlFragment {
+  return { pref: "", hash: "" };
 }
 
-const PreferenceContext = createContext<PreferenceContextValue>({
+function scrollToHash(href: string, smooth: boolean) {
+  if (!href) return;
+  const el = document.querySelector<HTMLElement>(href);
+  if (!el) return;
+  const headerHeight = document.querySelector<HTMLElement>("header")?.offsetHeight ?? 80;
+  const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({
+    top: Math.max(top, 0),
+    behavior: smooth && !reduced ? "smooth" : "instant",
+  });
+}
+
+function updateUrl(next: { pref?: string; hash?: string }, replace: boolean) {
+  const url = new URL(window.location.href);
+  if (next.pref !== undefined) {
+    if (next.pref) url.searchParams.set("pref", next.pref);
+    else url.searchParams.delete("pref");
+  }
+  if (next.hash !== undefined) {
+    url.hash = next.hash.replace(/^#/, "");
+  }
+  const relative = `${url.pathname}${url.search}${url.hash}`;
+  if (replace) {
+    window.history.replaceState({ pref: url.searchParams.get("pref") || "" }, "", relative);
+  } else {
+    window.history.pushState({ pref: url.searchParams.get("pref") || "" }, "", relative);
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+const SiteNavigationContext = createContext<SiteNavigationContextValue>({
   preference: "",
+  hash: "",
   setPreference: () => {},
+  navigateTo: () => {},
+  syncHash: () => {},
 });
 
 export function PreferenceProvider({ children }: { children: ReactNode }) {
-  const preference = useSyncExternalStore(subscribe, readPreferenceFromUrl, getServerSnapshot);
+  const url = useSyncExternalStore(subscribe, readUrl, getServerSnapshot);
 
-  const setPreference = useCallback(
-    (value: string, options?: { scrollToContact?: boolean }) => {
-      const url = new URL(window.location.href);
-      if (value) {
-        url.searchParams.set("pref", value);
+  useEffect(() => {
+    if (window.location.hash) {
+      suppressScrollSyncUntil = Date.now() + 500;
+      const t = window.setTimeout(() => scrollToHash(window.location.hash, false), 80);
+      return () => window.clearTimeout(t);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      suppressScrollSyncUntil = Date.now() + 500;
+      const hash = window.location.hash;
+      if (hash) {
+        window.setTimeout(() => scrollToHash(hash, false), 0);
       } else {
-        url.searchParams.delete("pref");
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
-      window.history.pushState({ pref: value }, "", `${url.pathname}${url.search}${url.hash}`);
-      window.dispatchEvent(new Event(CHANGE_EVENT));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
-      if (options?.scrollToContact) {
-        const el = document.querySelector<HTMLElement>("#localizacao");
-        const headerHeight = document.querySelector<HTMLElement>("header")?.offsetHeight ?? 80;
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          window.scrollTo({ top: Math.max(top, 0), behavior: reduced ? "auto" : "smooth" });
-        }
+  const setPreference = useCallback<SiteNavigationContextValue["setPreference"]>(
+    (value, options) => {
+      updateUrl(
+        {
+          pref: value,
+          ...(options?.href !== undefined ? { hash: options.href } : {}),
+        },
+        false
+      );
+      if (options?.scrollToTarget) {
+        suppressScrollSyncUntil = Date.now() + 900;
+        scrollToHash(options.href ?? window.location.hash, true);
       }
     },
     []
   );
 
+  const navigateTo = useCallback<SiteNavigationContextValue["navigateTo"]>((href) => {
+    updateUrl({ hash: href }, false);
+    suppressScrollSyncUntil = Date.now() + 900;
+    scrollToHash(href, true);
+  }, []);
+
+  const syncHash = useCallback<SiteNavigationContextValue["syncHash"]>((href) => {
+    if (Date.now() < suppressScrollSyncUntil) return;
+    if (window.location.hash === href) return;
+    updateUrl({ hash: href }, true);
+  }, []);
+
   return (
-    <PreferenceContext.Provider value={{ preference, setPreference }}>
+    <SiteNavigationContext.Provider
+      value={{ preference: url.pref, hash: url.hash, setPreference, navigateTo, syncHash }}
+    >
       {children}
-    </PreferenceContext.Provider>
+    </SiteNavigationContext.Provider>
   );
 }
 
 export function usePreference() {
-  return useContext(PreferenceContext);
+  return useContext(SiteNavigationContext);
 }
 
 function preferenceParts(pref: string) {

@@ -77,7 +77,7 @@ export function Team() {
                         e.preventDefault();
                         setPreference(
                           `team:${member.name}|${member.role}|${member.bookingLabel}`,
-                          { scrollToContact: true }
+                          { href: "#localizacao", scrollToTarget: true }
                         );
                       }}
                       aria-current={isSelected ? "true" : undefined}
