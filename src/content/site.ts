@@ -114,7 +114,7 @@ export const reviews = {
 export const contact = {
   eyebrow: "Localização e contactos",
   title: "Perto de ti, em Castelo Branco.",
-  text: "Liga para marcar horário. Os botões direcionam para aqui enquanto a marcação online não está disponível.",
+  text: "Liga para combinar o serviço, escolher o teu barbeiro e consultar os horários disponíveis.",
   directionsLabel: "Obter direções",
   callLabel: "Telefonar",
   instagramLabel: "Instagram",
