@@ -21,6 +21,17 @@ export function Hero() {
         <div className="absolute inset-x-0 top-24 bottom-0 opacity-[0.032] [background-image:repeating-linear-gradient(90deg,#f5f1ea_0,#f5f1ea_1px,transparent_1px,transparent_120px)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)]" />
       </div>
 
+      <img
+        src="/images/tesoura-de-barbeiro-dourada.webp"
+        alt=""
+        aria-hidden="true"
+        width={1254}
+        height={1254}
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute -right-[12%] -top-[8%] hidden h-[min(34rem,72%)] w-auto -rotate-[18deg] select-none opacity-[0.07] md:block lg:-right-[6%] lg:-top-[16%] lg:h-[min(52rem,92%)] lg:opacity-[0.11] xl:right-[1%] xl:opacity-[0.12]"
+      />
+
       <div className="page-shell relative z-10 grid w-full gap-8 pb-12 pt-28 sm:pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-10 lg:pb-16 lg:pt-28 xl:gap-12 xl:pb-20">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{hero.eyebrow}</p>
