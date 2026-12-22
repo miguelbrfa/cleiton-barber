@@ -12,7 +12,7 @@ export function Reviews() {
           <h2 id="avaliacoes-titulo" className="section-title">
             {reviews.title}
           </h2>
-          <p className="section-lead">{reviews.text}</p>
+          {/* Manutenção: adicionar avaliações reais em reviews.items (site.ts) */}
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {reviews.items.map((review, i) => (

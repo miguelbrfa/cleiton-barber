@@ -1,6 +1,20 @@
-﻿import { ActionLink } from "@/components/action-link";
+﻿"use client";
+
+import { ActionLink } from "@/components/action-link";
 import { Reveal } from "@/components/reveal";
-import { site, team } from "@/content/site";
+import { team } from "@/content/site";
+
+function usePreference() {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams(window.location.search);
+  return params.get("pref") || "";
+}
+
+function formatTeamPreference(pref: string) {
+  if (!pref.startsWith("team:")) return null;
+  const [name, role] = pref.replace("team:", "").split("|");
+  return [name, role].filter(Boolean).join(" — ");
+}
 
 function initials(name: string) {
   return name
@@ -12,45 +26,61 @@ function initials(name: string) {
 }
 
 export function Team() {
+  const preference = usePreference();
+
+  const updatePreference = (member: (typeof team)[0]) => {
+    const searchParams = new URLSearchParams(window.location.search);
+    searchParams.set("pref", `team:${member.name}|${member.role}|${member.bookingLabel}`);
+    const newUrl = `${window.location.pathname}?${searchParams.toString()}#localizacao`;
+    window.history.replaceState(null, "", newUrl);
+  };
+
+  const displayPreference = formatTeamPreference(preference);
+
   return (
-    <section id="equipa" className="section-pad bg-[#111111]" aria-labelledby="equipa-titulo">
+    <section id="equipa" className="section-pad bg-[#151515]" aria-labelledby="equipa-titulo">
       <div className="page-shell">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Equipa</p>
           <h2 id="equipa-titulo" className="section-title">
-            Quem cuida do teu estilo.
+            A equipa.
           </h2>
           <p className="section-lead">
-            Uma equipa próxima, com mão firme no detalhe e respeito pelo teu tempo.
+            Cortes e barba com atenção ao detalhe.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {displayPreference && (
+          <div className="mt-8 border border-[#3a3328] bg-[#1a1816] px-4 py-3 text-center">
+            <p className="text-[0.72rem] font-bold tracking-[0.14em] uppercase text-[#c8a46a]">Profissional selecionado</p>
+            <p className="mt-1 text-sm font-medium text-[#f5f1ea]">{displayPreference}</p>
+          </div>
+        )}
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {team.map((member, i) => (
             <Reveal key={member.name} delay={i * 70}>
               <article className="group flex h-full flex-col border border-[#2f2f2f] bg-[#181818] p-6 transition-[border-color,transform,background-color] duration-300 hover:-translate-y-1 hover:border-[#5a4a35] hover:bg-[#1b1b1b]">
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
                   <div
-                    className="flex h-14 w-14 items-center justify-center rounded-full border border-[#4a3f30] bg-[#1f1c18] font-heading text-[0.95rem] font-bold tracking-[0.08em] text-[#c8a46a]"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#4a3f30] bg-[#1f1c18] font-heading text-[0.95rem] font-bold tracking-[0.08em] text-[#c8a46a]"
                     aria-hidden="true"
                   >
                     {initials(member.name)}
                   </div>
-                  <span className="text-[0.62rem] font-bold tracking-[0.22em] uppercase text-[#7f7870]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-heading text-[1.45rem] font-bold tracking-[-0.02em] text-[#f5f1ea]">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-[0.85rem] leading-relaxed text-[#bcb5a9]">{member.role}</p>
+                  </div>
                 </div>
-                <div className="mt-8 flex-1">
-                  <h3 className="font-heading text-[1.55rem] font-bold tracking-[-0.02em] text-[#f5f1ea]">
-                    {member.name}
-                  </h3>
-                  <p className="mt-2 text-[0.9rem] leading-7 text-[#bcb5a9]">{member.role}</p>
-                </div>
-                <div className="mt-8 border-t border-[#2f2f2f] pt-5">
+                <div className="mt-5 border-t border-[#2f2f2f] pt-4">
                   <ActionLink
-                    href={site.bookingHref}
+                    href="#localizacao"
+                    onClick={() => updatePreference(member)}
                     variant="ghost-gold"
-                    className="px-0 text-[0.72rem]"
+                    className="min-h-11 w-full justify-center px-4 py-2 text-[0.72rem] font-medium tracking-[0.1em]"
                     ariaLabel={member.bookingLabel}
                   >
                     {member.bookingLabel}

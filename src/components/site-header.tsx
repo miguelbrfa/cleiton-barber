@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { ActionLink } from "@/components/action-link";
@@ -10,13 +10,40 @@ import { nav, site } from "@/content/site";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>("#inicio");
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  const getActiveSection = useCallback(() => {
+    const headerHeight = headerRef.current?.offsetHeight ?? 80;
+    const scrollTop = window.scrollY;
+    let active: string | null = "#inicio";
+    nav.forEach((item) => {
+      const el = document.querySelector<HTMLElement>(item.href);
+      if (!el) return;
+      const top = el.offsetTop - headerHeight - 24;
+      const bottom = top + el.offsetHeight;
+      if (scrollTop >= top && scrollTop < bottom) active = item.href;
+    });
+    setActiveSection(active);
+  }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+        getActiveSection();
+        frame = 0;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [getActiveSection]);
 
   useEffect(() => {
     if (!open) return;
@@ -29,39 +56,84 @@ export function SiteHeader() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   const close = () => setOpen(false);
 
+  const scrollToSection = useCallback((href: string) => {
+    const el = document.querySelector<HTMLElement>(href);
+    if (!el) return;
+    const headerHeight = headerRef.current?.offsetHeight ?? 80;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced ? "auto" : "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const el = document.querySelector<HTMLElement>(hash);
+    if (!el) return;
+    const t = window.setTimeout(() => {
+      const headerHeight = headerRef.current?.offsetHeight ?? 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "auto" });
+      setActiveSection(hash);
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        scrolled || open
-          ? "border-b border-[#2e2e2e] bg-[#111111]/96 shadow-[0_8px_30px_-20px_rgba(0,0,0,.8)] backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled || open ? "border-[#2a2a2a] bg-[#111111]/96 shadow-[0_8px_30px_rgba(0,0,0,0.22)] backdrop-blur" : "border-transparent bg-transparent"
       }`}
     >
       <div className="page-shell flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
-        <a href="#inicio" className="relative z-10 shrink-0" aria-label="CLEITON BARBER - início" onClick={close}>
+        <a
+          href="#inicio"
+          className="relative z-10 shrink-0"
+          aria-label="CLEITON BARBER - início"
+          onClick={(e) => {
+            e.preventDefault();
+            close();
+            scrollToSection("#inicio");
+            setActiveSection("#inicio");
+          }}
+        >
           <BrandMark />
         </a>
 
-        <nav aria-label="Navegação principal" className="hidden items-center gap-7 lg:flex">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[0.78rem] font-semibold tracking-[0.12em] uppercase text-[#d8d2c8] transition-colors hover:text-[#c8a46a]"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav aria-label="Navegação principal" className="hidden items-center gap-7 lg:flex section-nav">
+          {nav.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`text-[0.78rem] font-semibold tracking-[0.12em] uppercase transition-colors hover:text-[#c8a46a] ${
+                  isActive ? "text-[#c8a46a]" : "text-[#d8d2c8]"
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                  setActiveSection(item.href);
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:block">
           <ActionLink href={site.bookingHref} variant="primary" className="min-h-11 px-5 py-2.5">
-            Marcar horário
+            Marcar
           </ActionLink>
         </div>
 
@@ -79,24 +151,42 @@ export function SiteHeader() {
 
       <div
         id="menu-mobile"
-        className={`overflow-hidden border-t border-[#2e2e2e] bg-[#111111] transition-[max-height,opacity] duration-300 lg:hidden ${
-          open ? "max-h-[28rem] opacity-100" : "max-h-0 border-transparent opacity-0"
-        }`}
+        className={`border-t border-[#2a2a2a] bg-[#111111]/98 backdrop-blur lg:hidden ${open ? "block" : "hidden"}`}
       >
-        <nav aria-label="Navegação móvel" className="page-shell flex flex-col gap-1 py-5">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={close}
-              className="rounded-md px-2 py-3 text-[0.82rem] font-semibold tracking-[0.12em] uppercase text-[#e8e2d8] transition-colors hover:bg-[#1c1c1c] hover:text-[#c8a46a]"
+        <nav aria-label="Navegação móvel" className="page-shell flex flex-col py-4">
+          {nav.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`py-3 text-[0.82rem] font-semibold tracking-[0.12em] uppercase transition-colors hover:text-[#c8a46a] ${
+                  isActive ? "text-[#c8a46a]" : "text-[#d8d2c8]"
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  close();
+                  scrollToSection(item.href);
+                  setActiveSection(item.href);
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <div className="pt-3">
+            <ActionLink
+              href={site.bookingHref}
+              variant="primary"
+              className="w-full"
+              onClick={(e) => {
+                e.preventDefault();
+                close();
+                scrollToSection(site.bookingHref);
+              }}
             >
-              {item.label}
-            </a>
-          ))}
-          <div className="pt-4">
-            <ActionLink href={site.bookingHref} variant="primary" className="w-full" ariaLabel="Marcar horário" onClick={close}>
-              Marcar horário
+              Marcar
             </ActionLink>
           </div>
         </nav>

@@ -7,7 +7,7 @@ import { site, works } from "@/content/site";
 
 export function Works() {
   return (
-    <section id="trabalhos" className="section-pad bg-[#141414]" aria-labelledby="trabalhos-titulo">
+        <section id="trabalhos" className="section-pad bg-[#141414] border-y border-[#3a3a3a] pb-24">
       <div className="page-shell">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -27,9 +27,9 @@ export function Works() {
           {works.slots.map((slot, i) => (
             <Reveal key={slot.file} delay={i * 70}>
               <figure className="group">
+                {/* Manutenção: adicionar fotografias em public/images/trabalhos e atualizar works.slots em site.ts */}
                 <PhotoSlot
                   label={slot.label}
-                  note="Adicionar fotografia em public/images/trabalhos"
                   aspect="aspect-[4/5]"
                   className="transition-transform duration-500 group-hover:scale-[0.995]"
                 />

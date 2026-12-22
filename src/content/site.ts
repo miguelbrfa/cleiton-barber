@@ -55,7 +55,7 @@ export const hero = {
   eyebrow: "Barbearia em Castelo Branco",
   title: "O teu próximo grande corte.",
   text: "Corte e barba em Castelo Branco, com atenção ao detalhe e um estilo feito para ti.",
-  primaryCta: { label: "Marcar horário", href: site.bookingHref },
+  primaryCta: { label: "Marcar", href: site.bookingHref },
   secondaryCta: { label: "Ver serviços", href: "#servicos" },
   note: "Atendimento por marcação telefónica.",
 };
@@ -69,16 +69,17 @@ export const services: Service[] = [
   { name: "Corte + alisamento", price: "45 €", duration: "100 min", bookingLabel: "Marcar" },
 ];
 
+// Manutenção: adicionar fotografias em public/images/trabalhos (ex.: trabalho-01.jpg) e atualizar works.slots em src/content/site.ts.
 export const works = {
   eyebrow: "Trabalhos",
   title: "Cortes com identidade.",
-  text: "Um espaço preparado para mostrar os trabalhos da barbearia. As fotografias podem ser adicionadas localmente em public/images/trabalhos.",
+  text: "Explora os nossos cortes e encontra inspiração para o teu próximo visual.",
   instagramLabel: "Ver no Instagram",
   slots: [
-    { label: "Corte clássico", file: "/images/trabalhos/trabalho-01.jpg" },
-    { label: "Fade", file: "/images/trabalhos/trabalho-02.jpg" },
-    { label: "Barba", file: "/images/trabalhos/trabalho-03.jpg" },
-    { label: "Corte + barba", file: "/images/trabalhos/trabalho-04.jpg" },
+    { label: "Corte clássico", file: "" },
+    { label: "Fade", file: "" },
+    { label: "Barba", file: "" },
+    { label: "Corte + barba", file: "" },
   ],
 };
 
@@ -89,6 +90,7 @@ export const team: TeamMember[] = [
   { name: "Luiz", role: "Barbeiro", bookingLabel: "Marcar com Luiz" },
 ];
 
+// Manutenção: adicionar fotografia do espaço em public/images/espaco/espaco-01.jpg.
 export const space = {
   eyebrow: "O nosso espaço",
   title: "Conforto em cada detalhe.",
@@ -97,23 +99,22 @@ export const space = {
   imageFile: "/images/espaco/espaco-01.jpg",
   amenities: [
     { title: "Acessibilidade", text: "Entrada acessível a pessoas em cadeira de rodas." },
-    { title: "Casa de banho", text: "Casa de banho acessível." },
-    { title: "Estacionamento", text: "Estacionamento acessível." },
-    { title: "Comodidade", text: "Casa de banho disponível." },
+    { title: "Casa de banho acessível", text: "Casa de banho adaptada com apoio e barras de segurança." },
+    { title: "Estacionamento", text: "Estacionamento acessível reservado." },
   ] satisfies Amenity[],
 };
 
+// Manutenção: adicionar avaliações reais em reviews.items (src/content/site.ts).
 export const reviews = {
   eyebrow: "Avaliações",
   title: "A confiança de quem volta.",
-  text: "Comentários reais de clientes podem ser adicionados neste ficheiro.",
   items: [] as Review[],
 };
 
 export const contact = {
   eyebrow: "Localização e contactos",
   title: "Perto de ti, em Castelo Branco.",
-  text: "Para marcar horário, liga para a barbearia. Os botões de marcação direcionam para aqui enquanto a marcação online não está disponível.",
+  text: "Liga para marcar horário. Os botões direcionam para aqui enquanto a marcação online não está disponível.",
   directionsLabel: "Obter direções",
   callLabel: "Telefonar",
   instagramLabel: "Instagram",

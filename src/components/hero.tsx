@@ -8,29 +8,29 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#111111]"
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#111111] lg:items-start"
       aria-label="Apresentação"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_72%_38%,rgba(200,164,106,0.16),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_45%_at_18%_70%,rgba(200,164,106,0.07),transparent_68%)]" />
-        <div className="absolute inset-y-0 right-0 w-[min(52vw,48rem)] bg-[linear-gradient(135deg,transparent_0%,rgba(255,255,255,0.02)_35%,transparent_70%)]" />
-        <div className="ambient-line left-[-10%] top-[22%] w-[55%]" />
-        <div className="ambient-line right-[-5%] top-[68%] w-[38%] [animation-delay:3s]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_42%_48%_at_24%_48%,rgba(200,164,106,0.14),transparent_72%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_34%_46%_at_76%_46%,rgba(200,164,106,0.16),transparent_72%)]" />
+        <div className="absolute inset-y-0 right-[6%] top-[12%] hidden h-[72%] w-[min(42vw,40rem)] bg-[linear-gradient(135deg,transparent_0%,rgba(255,255,255,0.025)_40%,transparent_75%)] lg:block" />
+        <div className="ambient-line left-[2%] top-[34%] w-[34%] lg:top-[38%]" />
+        <div className="ambient-line right-[8%] top-[58%] w-[24%] [animation-delay:3s] lg:top-[56%]" />
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#111111] to-transparent" />
-        <div className="absolute inset-0 opacity-[0.035] [background-image:repeating-linear-gradient(90deg,#f5f1ea_0,#f5f1ea_1px,transparent_1px,transparent_120px)]" />
+        <div className="absolute inset-x-0 top-24 bottom-0 opacity-[0.032] [background-image:repeating-linear-gradient(90deg,#f5f1ea_0,#f5f1ea_1px,transparent_1px,transparent_120px)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)]" />
       </div>
 
-      <div className="page-shell relative z-10 grid w-full gap-10 pb-14 pt-32 sm:pb-18 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12 lg:pb-20 lg:pt-36">
+      <div className="page-shell relative z-10 grid w-full gap-8 pb-10 pt-28 sm:pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-10 lg:pb-8 lg:pt-40 xl:gap-12 xl:pb-12 2xl:pb-16">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{hero.eyebrow}</p>
-          <h1 className="mt-6 max-w-[11ch] font-heading text-[clamp(2.6rem,7.5vw,5.35rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f5f1ea]">
+          <h1 className="mt-5 max-w-[11ch] font-heading text-[clamp(2.6rem,7.5vw,5.35rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f5f1ea] lg:mt-6">
             {hero.title}
           </h1>
-          <p className="mt-7 max-w-[30rem] text-[1rem] leading-[1.9] text-[#d2cbc0] sm:text-[1.06rem]">
+          <p className="mt-5 max-w-[30rem] text-[1rem] leading-[1.85] text-[#d2cbc0] sm:text-[1.06rem] lg:mt-6">
             {hero.text}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <ActionLink href={hero.primaryCta.href} variant="primary">
               {hero.primaryCta.label}
             </ActionLink>
@@ -38,45 +38,36 @@ export function Hero() {
               {hero.secondaryCta.label}
             </ActionLink>
           </div>
-          <p className="mt-8 flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-[#9e978d]">
+          <p className="mt-6 flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-[#9e978d] lg:mt-7">
             <span className="h-px w-8 bg-[#6a6358]" aria-hidden="true" />
             {hero.note}
           </p>
         </Reveal>
 
-        <Reveal className="relative hidden lg:block" delay={180}>
-          <div className="relative ml-auto w-full max-w-[32rem]">
-            <div className="absolute -left-5 bottom-10 top-10 w-px bg-gradient-to-b from-transparent via-[#c8a46a]/50 to-transparent" aria-hidden="true" />
+        <Reveal className="relative hidden lg:block lg:pt-2" delay={180}>
+          <div className="relative ml-auto w-full max-w-[28rem] xl:max-w-[30rem]">
+            <div className="absolute -left-5 bottom-8 top-8 w-px bg-gradient-to-b from-transparent via-[#c8a46a]/50 to-transparent" aria-hidden="true" />
             <div className="absolute -top-5 left-10 right-10 h-px bg-gradient-to-r from-transparent via-[#c8a46a]/35 to-transparent" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-sm border border-[#3a3631] bg-[#181715] p-8 xl:p-10">
-              <div className="absolute right-0 top-0 h-32 w-32 bg-[radial-gradient(circle_at_top_right,rgba(200,164,106,0.18),transparent_70%)]" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-sm border border-[#3a3631] bg-[#181715] p-6 xl:p-8">
+              <div className="absolute right-0 top-0 h-28 w-28 bg-[radial-gradient(circle_at_top_right,rgba(200,164,106,0.18),transparent_70%)]" aria-hidden="true" />
               <p className="text-[0.68rem] font-bold tracking-[0.28em] uppercase text-[#c8a46a]">
                 {site.name}
               </p>
-              <div className="mt-8 space-y-7">
-                <div className="border-b border-[#33302c] pb-6">
-                  <p className="font-heading text-[2rem] leading-[1.1] tracking-[-0.03em] text-[#f5f1ea] xl:text-[2.4rem]">
-                    Corte.
-                    <br />
-                    <span className="text-[#c8a46a]">Barba.</span>
-                    <br />
-                    Atitude.
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-6 text-sm">
-                  <div>
-                    <p className="text-[0.64rem] font-bold tracking-[0.18em] uppercase text-[#8f887e]">Local</p>
-                    <p className="mt-2 leading-7 text-[#ddd6cb]">Castelo Branco, Portugal</p>
-                  </div>
-                  <div>
-                    <p className="text-[0.64rem] font-bold tracking-[0.18em] uppercase text-[#8f887e]">Contacto</p>
-                    <p className="mt-2 leading-7 text-[#ddd6cb]">{site.phoneDisplay}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 pt-2">
-                  <span className="h-px flex-1 bg-[#33302c]" aria-hidden="true" />
-                  <span className="text-[0.62rem] font-bold tracking-[0.24em] uppercase text-[#8a8278]">Desde Castelo Branco</span>
-                </div>
+              <p className="mt-6 font-heading text-[2rem] leading-[1.08] tracking-[-0.03em] text-[#f5f1ea] xl:text-[2.35rem]">
+                Corte.
+                <br />
+                <span className="text-[#c8a46a]">Barba.</span>
+                <br />
+                Atitude.
+              </p>
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-[#33302c] pt-5 text-[0.8rem]">
+                <p className="text-[#bdb6aa]">Castelo Branco</p>
+                <a
+                  href={site.phoneHref}
+                  className="font-medium text-[#ddd6cb] transition-colors hover:text-[#c8a46a]"
+                >
+                  {site.phoneDisplay}
+                </a>
               </div>
             </div>
           </div>
@@ -85,7 +76,7 @@ export function Hero() {
 
       <a
         href="#servicos"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-[#8f887e] transition-colors hover:text-[#c8a46a] sm:flex"
+        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-[#8f887e] transition-colors hover:text-[#c8a46a] xl:flex xl:[@media(max-height:820px)]:hidden"
         aria-label="Descer para serviços"
       >
         <span className="text-[0.62rem] font-bold tracking-[0.24em] uppercase">Descer</span>

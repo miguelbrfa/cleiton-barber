@@ -4,7 +4,7 @@ import { PhotoSlot } from "@/components/photo-slot";
 import { Reveal } from "@/components/reveal";
 import { space } from "@/content/site";
 
-const icons = [Accessibility, Bath, Car, Bath];
+const icons = [Accessibility, Bath, Car];
 
 export function Space() {
   return (
@@ -12,9 +12,9 @@ export function Space() {
       <div className="page-shell">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
           <Reveal>
+            {/* Manutenção: adicionar fotografia do espaço em public/images/espaco/espaco-01.jpg */}
             <PhotoSlot
               label={space.imageLabel}
-              note="Adicionar fotografia em public/images/espaco"
               aspect="aspect-[4/5] sm:aspect-[5/6]"
               tone="light"
               className="min-h-[20rem]"
@@ -32,13 +32,13 @@ export function Space() {
               {space.amenities.map((item, i) => {
                 const Icon = icons[i] ?? Accessibility;
                 return (
-                  <li key={item.title} className="flex gap-4 border-t border-[#d9d1c4] pt-5">
-                    <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ccbda6] text-[#7a5a2f]" aria-hidden="true">
-                      <Icon size={18} />
+                  <li key={item.title} className="flex items-start gap-4">
+                    <span className="mt-1.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ccbda6] text-[#7a5a2f]" aria-hidden="true">
+                      <Icon size={20} />
                     </span>
-                    <div>
+                    <div className="flex-1">
                       <h3 className="text-[0.92rem] font-bold text-[#1a1815]">{item.title}</h3>
-                      <p className="mt-1 text-[0.86rem] leading-7 text-[#5f594f]">{item.text}</p>
+                      <p className="text-[0.86rem] leading-relaxed text-[#5f594f]">{item.text}</p>
                     </div>
                   </li>
                 );

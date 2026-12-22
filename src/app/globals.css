@@ -46,12 +46,13 @@
   --color-surface-alt: #232323;
   --color-paper: #f5f1ea;
   --color-ink: #f5f1ea;
-  --color-muted: #cfc8bc;
+  --color-muted: #d2cbc0;
   --color-line: #343434;
   --color-line-light: #d8d1c6;
   --color-gold: #c8a46a;
   --color-gold-soft: #d8bc8b;
   --color-gold-ink: #17130e;
+  --color-border-line: #d8d1c6;
 
   --radius-card: 0.5rem;
 }
@@ -112,9 +113,17 @@
     font-weight: 700; font-size: .875rem;
   }
 
+  /* Links do menu desktop ~14-15px */
+  .section-nav a {
+    font-size: .875rem; /* 14px */
+    color: var(--color-ink);
+    transition: color .25s ease;
+  }
+  .section-nav a:hover { color: var(--color-gold); }
+
   .eyebrow {
     display: inline-flex; align-items: center; gap: .75rem;
-    font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--color-gold);
+    font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold);
   }
   .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--color-gold); flex-shrink: 0; }
 

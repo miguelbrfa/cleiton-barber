@@ -1,12 +1,10 @@
 ﻿export function PhotoSlot({
   label,
-  note,
   aspect = "aspect-[4/5]",
   className = "",
   tone = "dark",
 }: {
   label: string;
-  note?: string;
   aspect?: string;
   className?: string;
   tone?: "dark" | "light";
@@ -33,11 +31,6 @@
         <span className="photo-slot-label" style={light ? { color: "#6a6258" } : undefined}>
           {label}
         </span>
-        {note ? (
-          <span className="photo-slot-note" style={light ? { color: "#7a7268" } : undefined}>
-            {note}
-          </span>
-        ) : null}
       </div>
     </div>
   );
