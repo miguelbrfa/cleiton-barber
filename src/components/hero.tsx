@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#111111] lg:items-start"
+      className="relative isolate flex min-h-[min(100svh,44rem)] items-end overflow-hidden bg-[#111111] lg:items-start"
       aria-label="Apresentação"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -21,7 +21,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-24 bottom-0 opacity-[0.032] [background-image:repeating-linear-gradient(90deg,#f5f1ea_0,#f5f1ea_1px,transparent_1px,transparent_120px)] [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_78%,transparent)]" />
       </div>
 
-      <div className="page-shell relative z-10 grid w-full gap-8 pb-10 pt-28 sm:pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-10 lg:pb-8 lg:pt-40 xl:gap-12 xl:pb-12 2xl:pb-16">
+      <div className="page-shell relative z-10 grid w-full gap-8 pb-12 pt-28 sm:pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-10 lg:pb-16 lg:pt-28 xl:gap-12 xl:pb-20">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{hero.eyebrow}</p>
           <h1 className="mt-5 max-w-[11ch] font-heading text-[clamp(2.6rem,7.5vw,5.35rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-[#f5f1ea] lg:mt-6">
@@ -76,7 +76,7 @@ export function Hero() {
 
       <a
         href="#servicos"
-        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-[#8f887e] transition-colors hover:text-[#c8a46a] xl:flex xl:[@media(max-height:820px)]:hidden"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-[#a8a196] transition-colors hover:text-[#c8a46a] xl:flex xl:[@media(max-height:820px)]:hidden"
         aria-label="Descer para serviços"
       >
         <span className="text-[0.62rem] font-bold tracking-[0.24em] uppercase">Descer</span>
