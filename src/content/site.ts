@@ -55,7 +55,7 @@ export const hero = {
   eyebrow: "Barbearia em Castelo Branco",
   title: "O teu próximo grande corte.",
   text: "Corte e barba em Castelo Branco, com atenção ao detalhe e um estilo feito para ti.",
-  primaryCta: { label: "Marcar", href: site.bookingHref },
+  primaryCta: { label: "Marcar horário", href: site.bookingHref },
   secondaryCta: { label: "Ver serviços", href: "#servicos" },
   note: "Atendimento por marcação telefónica.",
 };
@@ -116,6 +116,6 @@ export const contact = {
   title: "Perto de ti, em Castelo Branco.",
   text: "Liga para combinar o serviço, escolher o teu barbeiro e consultar os horários disponíveis.",
   directionsLabel: "Obter direções",
-  callLabel: "Telefonar",
+  callLabel: "Telefonar para marcar",
   instagramLabel: "Instagram",
 };

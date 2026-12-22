@@ -115,7 +115,7 @@ export function SiteHeader() {
               navigateTo(site.bookingHref);
             }}
           >
-            Marcar
+            Marcar horário
           </ActionLink>
         </div>
 
@@ -167,7 +167,7 @@ export function SiteHeader() {
                 navigateTo(site.bookingHref);
               }}
             >
-              Marcar
+              Marcar horário
             </ActionLink>
           </div>
         </nav>
