@@ -10,7 +10,7 @@ import { contact, site } from "@/content/site";
 const allHoursFilled = site.hours.every((h) => h.value !== "A preencher");
 
 export function Contact() {
-  const { preference } = usePreference();
+  const { preference, navigateTo, clearPreference } = usePreference();
   const summary = describePreference(preference);
 
   return (
@@ -29,6 +29,25 @@ export function Contact() {
                 <p className="text-[0.68rem] font-bold tracking-[0.14em] uppercase text-[#c8a46a]">{summary.title}</p>
                 <p className="mt-1 text-[0.92rem] text-[#f5f1ea]">{summary.lines}</p>
                 <p className="mt-1 text-[0.78rem] text-[#a8a196]">Indica esta escolha quando ligares.</p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2f2a23] pt-3">
+                  <a
+                    href={summary.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo(summary.href);
+                    }}
+                    className="inline-flex min-h-11 items-center text-[0.8rem] font-semibold text-[#c8a46a] underline decoration-[#c8a46a]/50 underline-offset-4 transition-colors hover:text-[#d8bc8b]"
+                  >
+                    Alterar escolha
+                  </a>
+                  <button
+                    type="button"
+                    onClick={clearPreference}
+                    className="inline-flex min-h-11 items-center text-[0.8rem] font-medium text-[#a8a196] underline decoration-[#a8a196]/40 underline-offset-4 transition-colors hover:text-[#f5f1ea]"
+                  >
+                    Limpar preferência
+                  </button>
+                </div>
               </div>
             )}
 

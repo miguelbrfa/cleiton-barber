@@ -22,6 +22,7 @@ type SiteNavigationContextValue = {
     options?: { href?: string; scrollToTarget?: boolean }
   ) => void;
   navigateTo: (href: string) => void;
+  clearPreference: () => void;
   syncHash: (href: string) => void;
 };
 
@@ -87,6 +88,7 @@ const SiteNavigationContext = createContext<SiteNavigationContextValue>({
   hash: "",
   setPreference: () => {},
   navigateTo: () => {},
+  clearPreference: () => {},
   syncHash: () => {},
 });
 
@@ -138,6 +140,10 @@ export function PreferenceProvider({ children }: { children: ReactNode }) {
     scrollToHash(href, true);
   }, []);
 
+  const clearPreference = useCallback<SiteNavigationContextValue["clearPreference"]>(() => {
+    updateUrl({ pref: "", hash: "#localizacao" }, false);
+  }, []);
+
   const syncHash = useCallback<SiteNavigationContextValue["syncHash"]>((href) => {
     if (Date.now() < suppressScrollSyncUntil) return;
     if (window.location.hash === href) return;
@@ -146,7 +152,7 @@ export function PreferenceProvider({ children }: { children: ReactNode }) {
 
   return (
     <SiteNavigationContext.Provider
-      value={{ preference: url.pref, hash: url.hash, setPreference, navigateTo, syncHash }}
+      value={{ preference: url.pref, hash: url.hash, setPreference, navigateTo, clearPreference, syncHash }}
     >
       {children}
     </SiteNavigationContext.Provider>
@@ -171,6 +177,7 @@ export function describePreference(pref: string) {
       kind: "service" as const,
       title: "Serviço selecionado",
       lines: [name, rest[0], rest[1]].filter(Boolean).join(" — "),
+      href: "#servicos",
     };
   }
   if (kind === "team") {
@@ -178,9 +185,10 @@ export function describePreference(pref: string) {
       kind: "team" as const,
       title: "Profissional selecionado",
       lines: [name, rest[0]].filter(Boolean).join(" — "),
+      href: "#equipa",
     };
   }
-  return { kind: "other" as const, title: "Preferência guardada", lines: pref };
+  return { kind: "other" as const, title: "Preferência guardada", lines: pref, href: "#localizacao" };
 }
 
 export function selectedServiceName(pref: string) {
