@@ -3,33 +3,15 @@
 import { ArrowUpRight, Clock, Instagram, MapPin, Phone } from "lucide-react";
 
 import { ActionLink } from "@/components/action-link";
+import { describePreference, usePreference } from "@/components/preference-context";
 import { Reveal } from "@/components/reveal";
 import { contact, site } from "@/content/site";
-
-function usePreference() {
-  if (typeof window === "undefined") return "";
-  const params = new URLSearchParams(window.location.search);
-  return params.get("pref") || "";
-}
-
-function formatPreference(pref: string) {
-  const parts = pref.split("|");
-  if (parts[0]?.startsWith("service:")) {
-    const name = parts[0].replace("service:", "");
-    return `${name} — ${parts[1] ?? ""} — ${parts[2] ?? ""}`.trim();
-  }
-  if (parts[0]?.startsWith("team:")) {
-    const name = parts[0].replace("team:", "");
-    return `${name} — ${parts[1] ?? ""}`.trim();
-  }
-  return pref;
-}
 
 const allHoursFilled = site.hours.every((h) => h.value !== "A preencher");
 
 export function Contact() {
-  const preference = usePreference();
-  const hasPreference = preference !== "";
+  const { preference } = usePreference();
+  const summary = describePreference(preference);
 
   return (
     <section id="localizacao" className="section-pad bg-[#111111]" aria-labelledby="localizacao-titulo">
@@ -42,10 +24,10 @@ export function Contact() {
             </h2>
             <p className="section-lead">{contact.text}</p>
 
-            {hasPreference && (
-              <div className="mt-6 border border-[#3a3328] bg-[#181714] px-4 py-3">
-                <p className="text-[0.68rem] font-bold tracking-[0.14em] uppercase text-[#c8a46a]">Preferência guardada</p>
-                <p className="mt-1 text-[0.92rem] text-[#f5f1ea]">{formatPreference(preference)}</p>
+            {summary && (
+              <div className="mt-6 border border-[#3a3328] bg-[#181714] px-4 py-3" aria-live="polite">
+                <p className="text-[0.68rem] font-bold tracking-[0.14em] uppercase text-[#c8a46a]">{summary.title}</p>
+                <p className="mt-1 text-[0.92rem] text-[#f5f1ea]">{summary.lines}</p>
                 <p className="mt-1 text-[0.78rem] text-[#a8a196]">Indica esta escolha quando ligares.</p>
               </div>
             )}
@@ -91,7 +73,7 @@ export function Contact() {
                     <p className="text-[0.68rem] font-bold tracking-[0.18em] uppercase text-[#8f887e]">Telefone</p>
                     <a
                       href={site.phoneHref}
-                      className={`mt-2 inline-block text-[1.15rem] font-semibold tracking-[-0.01em] text-[#f5f1ea] transition-colors hover:text-[#c8a46a] ${hasPreference ? "underline decoration-[#c8a46a] underline-offset-4" : ""}`}
+                      className={`mt-2 inline-block text-[1.15rem] font-semibold tracking-[-0.01em] text-[#f5f1ea] transition-colors hover:text-[#c8a46a] ${summary ? "underline decoration-[#c8a46a] underline-offset-4" : ""}`}
                     >
                       {site.phoneDisplay}
                     </a>

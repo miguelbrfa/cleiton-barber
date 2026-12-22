@@ -1,6 +1,7 @@
 ﻿import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+import { PreferenceProvider } from "@/components/preference-context";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
@@ -47,9 +48,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#conteudo" className="skip-link">
           Saltar para o conteúdo
         </a>
-        <SiteHeader />
-        <main id="conteudo">{children}</main>
-        <SiteFooter />
+        <PreferenceProvider>
+          <SiteHeader />
+          <main id="conteudo">{children}</main>
+          <SiteFooter />
+        </PreferenceProvider>
       </body>
     </html>
   );
