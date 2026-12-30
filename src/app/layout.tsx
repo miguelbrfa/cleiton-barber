@@ -1,10 +1,12 @@
 ﻿import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+import { CookieBanner } from "@/components/cookie-banner";
 import { PreferenceProvider } from "@/components/preference-context";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
+import { buildLocalBusinessJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://cleitonbarber.pt"),
@@ -34,6 +36,7 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
@@ -48,10 +51,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#conteudo" className="skip-link">
           Saltar para o conteúdo
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildLocalBusinessJsonLd()) }}
+        />
         <PreferenceProvider>
           <SiteHeader />
           <main id="conteudo">{children}</main>
           <SiteFooter />
+          <CookieBanner />
         </PreferenceProvider>
       </body>
     </html>

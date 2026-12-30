@@ -15,6 +15,7 @@ export function Space() {
             {/* Manutenção: adicionar fotografia do espaço em public/images/espaco/espaco-01.jpg */}
             <PhotoSlot
               label={space.imageLabel}
+              src={space.imageFile}
               aspect="aspect-[4/5] sm:aspect-[5/6]"
               tone="light"
               className="min-h-[20rem]"

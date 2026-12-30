@@ -1,4 +1,5 @@
-﻿import { Contact } from "@/components/contact";
+import { Contact } from "@/components/contact";
+import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { Reviews } from "@/components/reviews";
 import { Services } from "@/components/services";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Team />
       <Space />
       <Reviews />
+      <Faq />
       <Contact />
     </>
   );

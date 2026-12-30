@@ -109,13 +109,10 @@ export function SiteHeader() {
           <ActionLink
             href={site.bookingHref}
             variant="primary"
+            external
             className="min-h-11 px-5 py-2.5"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo(site.bookingHref);
-            }}
           >
-            Marcar horário
+            Marcar online
           </ActionLink>
         </div>
 
@@ -160,14 +157,11 @@ export function SiteHeader() {
             <ActionLink
               href={site.bookingHref}
               variant="primary"
+              external
               className="w-full"
-              onClick={(e) => {
-                e.preventDefault();
-                close();
-                navigateTo(site.bookingHref);
-              }}
+              onClick={close}
             >
-              Marcar horário
+              Marcar online
             </ActionLink>
           </div>
         </nav>

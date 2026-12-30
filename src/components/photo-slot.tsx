@@ -1,14 +1,32 @@
-﻿export function PhotoSlot({
+import Image from "next/image";
+
+export function PhotoSlot({
   label,
+  src,
   aspect = "aspect-[4/5]",
   className = "",
   tone = "dark",
 }: {
   label: string;
+  src?: string;
   aspect?: string;
   className?: string;
   tone?: "dark" | "light";
 }) {
+  if (src) {
+    return (
+      <div className={`relative overflow-hidden border ${aspect} ${className}`.trim()} style={{ borderColor: tone === "light" ? "#cec4b2" : "#3a3a3a" }}>
+        <Image
+          src={src}
+          alt={label}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+
   const light = tone === "light";
   return (
     <div

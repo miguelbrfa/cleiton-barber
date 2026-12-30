@@ -42,7 +42,7 @@ export function Hero() {
             {hero.text}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
-            <ActionLink href={hero.primaryCta.href} variant="primary">
+            <ActionLink href={hero.primaryCta.href} variant="primary" external={hero.primaryCta.href.startsWith("http")}>
               {hero.primaryCta.label}
             </ActionLink>
             <ActionLink href={hero.secondaryCta.href} variant="outline">
