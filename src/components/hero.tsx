@@ -14,6 +14,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_42%_48%_at_24%_48%,rgba(200,164,106,0.14),transparent_72%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_34%_46%_at_76%_46%,rgba(200,164,106,0.16),transparent_72%)]" />
+        <div className="absolute right-[4%] top-[16%] h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(200,164,106,0.13),transparent_70%)] md:hidden" />
         <div className="absolute inset-y-0 right-[6%] top-[12%] hidden h-[72%] w-[min(42vw,40rem)] bg-[linear-gradient(135deg,transparent_0%,rgba(255,255,255,0.025)_40%,transparent_75%)] lg:block" />
         <div className="ambient-line left-[2%] top-[34%] w-[34%] lg:top-[38%]" />
         <div className="ambient-line right-[8%] top-[58%] w-[24%] [animation-delay:3s] lg:top-[56%]" />
@@ -29,7 +30,7 @@ export function Hero() {
         height={1254}
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute -right-[10%] top-[6%] hidden h-[min(28rem,52%)] w-auto -rotate-[18deg] select-none opacity-[0.07] md:block lg:-right-[4%] lg:top-[10%] lg:h-[min(40rem,68%)] lg:opacity-[0.10] lg:animate-float-slow xl:right-[2%] xl:top-[12%] xl:h-[min(44rem,72%)] xl:opacity-[0.12]"
+        className="pointer-events-none absolute -right-[24%] top-[16%] h-[min(18rem,48%)] w-auto -rotate-[18deg] select-none opacity-[0.09] md:-right-[10%] md:top-[6%] md:h-[min(28rem,52%)] md:opacity-[0.07] lg:-right-[4%] lg:top-[10%] lg:h-[min(40rem,68%)] lg:opacity-[0.10] lg:animate-float-slow xl:right-[2%] xl:top-[12%] xl:h-[min(44rem,72%)] xl:opacity-[0.12]"
       />
 
       <div className="page-shell relative z-10 grid w-full gap-8 pb-20 pt-28 sm:pb-24 sm:pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-10 lg:pb-24 lg:pt-32 xl:gap-12 xl:pb-28">

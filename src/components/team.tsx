@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import Image from "next/image";
+
 import { ActionLink } from "@/components/action-link";
 import { describePreference, selectedTeamName, usePreference } from "@/components/preference-context";
 import { Reveal } from "@/components/reveal";
@@ -54,9 +56,21 @@ export function Team() {
                   <div className="flex min-w-0 flex-1 items-center gap-3 sm:items-start sm:gap-4">
                     <div
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4a3f30] bg-[#1f1c18] font-heading text-[0.82rem] font-bold tracking-[0.08em] text-[#c8a46a] sm:h-14 sm:w-14 sm:text-[0.95rem]"
-                      aria-hidden="true"
+                      aria-hidden={member.photo ? undefined : true}
                     >
-                      {initials(member.name)}
+                      {member.photo ? (
+                        <Image
+                          src={member.photo}
+                          alt={`Retrato de ${member.name}, barbeiro do Cleiton Barber`}
+                          width={56}
+                          height={56}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full rounded-full object-cover"
+                        />
+                      ) : (
+                        initials(member.name)
+                      )}
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-heading text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-[#f5f1ea] sm:text-[1.45rem]">

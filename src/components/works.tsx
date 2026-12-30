@@ -31,6 +31,7 @@ export function Works() {
                 <PhotoSlot
                   label={slot.label}
                   src={slot.file || undefined}
+                  priority={i === 0}
                   aspect="aspect-[4/5]"
                   className="transition-transform duration-500 group-hover:scale-[1.015]"
                 />

@@ -6,12 +6,14 @@ export function PhotoSlot({
   aspect = "aspect-[4/5]",
   className = "",
   tone = "dark",
+  priority = false,
 }: {
   label: string;
   src?: string;
   aspect?: string;
   className?: string;
   tone?: "dark" | "light";
+  priority?: boolean;
 }) {
   if (src) {
     return (
@@ -20,6 +22,8 @@ export function PhotoSlot({
           src={src}
           alt={label}
           fill
+          priority={priority}
+          decoding="async"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover"
         />
