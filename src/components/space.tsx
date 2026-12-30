@@ -10,26 +10,26 @@ export function Space() {
   return (
     <section id="espaco" className="section-pad bg-[#f5f1ea] text-[#1a1815]" aria-labelledby="espaco-titulo">
       <div className="page-shell">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
-          <Reveal>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16">
+          <Reveal className="order-2 lg:order-1">
             {/* Manutenção: adicionar fotografia do espaço em public/images/espaco/espaco-01.jpg */}
             <PhotoSlot
               label={space.imageLabel}
               src={space.imageFile}
-              aspect="aspect-[4/5] sm:aspect-[5/6]"
+              aspect="aspect-[4/3] sm:aspect-[5/6]"
               tone="light"
-              className="min-h-[20rem]"
+              className="sm:min-h-[20rem]"
             />
           </Reveal>
 
-          <Reveal delay={120}>
+          <Reveal delay={120} className="order-1 lg:order-2">
             <p className="eyebrow" style={{ color: "#8a6535" }}>O nosso espaço</p>
             <h2 id="espaco-titulo" className="section-title on-light">
               {space.title}
             </h2>
             <p className="section-lead on-light">{space.text}</p>
 
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
               {space.amenities.map((item, i) => {
                 const Icon = icons[i] ?? Accessibility;
                 return (

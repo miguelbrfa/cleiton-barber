@@ -17,8 +17,8 @@ export function Reviews() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-            <div className="flex flex-col justify-between border border-[#3a3328] bg-[#181714] p-7 sm:p-8">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+            <div className="flex flex-col justify-between border border-[#3a3328] bg-[#181714] p-6 sm:p-8">
               <div>
                 <p className="text-[0.68rem] font-bold tracking-[0.18em] uppercase text-[#8f887e]">
                   Classificação no Google
@@ -38,16 +38,16 @@ export function Reviews() {
                   Mais de {site.googleReviewCount.toLocaleString("pt-PT")} avaliações de clientes.
                 </p>
               </div>
-              <div className="mt-7 flex flex-col gap-3 border-t border-[#2f2a23] pt-6">
-                <ActionLink href={site.googleReviewsUrl} variant="outline" external className="h-11 w-full gap-2">
+              <div className="mt-6 flex flex-col gap-2.5 border-t border-[#2f2a23] pt-5 sm:mt-7 sm:gap-3 sm:pt-6">
+                <ActionLink href={site.googleReviewsUrl} variant="outline" external className="h-11 w-full gap-2 px-4 text-[0.68rem] sm:text-[0.74rem]">
                   <span>{reviews.googleLabel}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </ActionLink>
-                <ActionLink href={site.googleReviewsUrl} variant="outline" external className="h-11 w-full gap-2">
+                <ActionLink href={site.googleReviewsUrl} variant="outline" external className="h-11 w-full gap-2 px-4 text-[0.68rem] sm:text-[0.74rem]">
                   <Star size={15} aria-hidden="true" />
                   <span>{reviews.googleWriteLabel}</span>
                 </ActionLink>
-                <ActionLink href={site.instagram} variant="outline" external className="h-11 w-full gap-2">
+                <ActionLink href={site.instagram} variant="outline" external className="h-11 w-full gap-2 px-4 text-[0.68rem] sm:text-[0.74rem]">
                   <Instagram size={15} aria-hidden="true" />
                   <span>{reviews.instagramLabel}</span>
                 </ActionLink>
@@ -69,9 +69,9 @@ export function Reviews() {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col justify-center border border-[#2f2f2f] bg-[#181818] p-7 sm:p-8">
+              <div className="flex flex-col justify-center border border-[#2f2f2f] bg-[#181818] p-6 sm:p-8">
                 <p className="eyebrow">Porquê escolher-nos</p>
-                <ul className="mt-5 space-y-4 text-[0.95rem] leading-7 text-[#d6cfc4]">
+                <ul className="mt-4 space-y-3 text-[0.9rem] leading-6 text-[#d6cfc4] sm:mt-5 sm:space-y-4 sm:text-[0.95rem] sm:leading-7">
                   <li className="flex gap-3">
                     <span className="mt-2.5 h-px w-4 shrink-0 bg-[#c8a46a]" aria-hidden="true" />
                     Barbearia com melhor classificação no Google em Castelo Branco.

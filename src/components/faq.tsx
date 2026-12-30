@@ -24,11 +24,11 @@ export function Faq() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-2">
           {faq.items.map((item, i) => (
             <Reveal key={item.q} delay={i * 50}>
-              <details className="group border border-[#2f2f2f] bg-[#181818] px-5 py-4 open:border-[#4a3f30]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.95rem] font-semibold text-[#f5f1ea] marker:hidden">
+              <details className="group border border-[#2f2f2f] bg-[#181818] px-4 py-4 open:border-[#4a3f30] sm:px-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.9rem] font-semibold text-[#f5f1ea] marker:hidden sm:text-[0.95rem]">
                   <span>{item.q}</span>
                   <ChevronDown
                     size={18}

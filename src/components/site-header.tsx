@@ -105,18 +105,16 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="flex items-center gap-2 lg:hidden">
           <ActionLink
             href={site.bookingHref}
             variant="primary"
             external
-            className="min-h-11 px-5 py-2.5"
+            className="min-h-10 px-4 py-2 text-[0.68rem] tracking-[0.04em]"
           >
-            Marcar online
+            Marcar
           </ActionLink>
-        </div>
-
-        <button
+          <button
           type="button"
           className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#3a3a3a] text-[#f5f1ea] transition-colors hover:border-[#c8a46a] hover:text-[#c8a46a] lg:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -125,14 +123,15 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          </button>
+        </div>
       </div>
 
       <div
         id="menu-mobile"
-        className={`border-t border-[#2a2a2a] bg-[#111111]/98 backdrop-blur lg:hidden ${open ? "block" : "hidden"}`}
+        className={`max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[#2a2a2a] bg-[#111111]/98 backdrop-blur sm:max-h-[calc(100dvh-5rem)] lg:hidden ${open ? "block" : "hidden"}`}
       >
-        <nav aria-label="Navegação móvel" className="page-shell flex flex-col py-4">
+        <nav aria-label="Navegação móvel" className="page-shell flex flex-col py-3">
           {nav.map((item) => {
             const isActive = activeSection === item.href;
             return (
@@ -140,7 +139,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`py-3 text-[0.82rem] font-semibold tracking-[0.12em] uppercase transition-colors hover:text-[#c8a46a] ${
+                className={`border-b border-[#1e1e1e] py-3.5 text-[0.82rem] font-semibold tracking-[0.12em] uppercase transition-colors last:border-0 hover:text-[#c8a46a] ${
                   isActive ? "text-[#c8a46a]" : "text-[#d8d2c8]"
                 }`}
                 onClick={(e) => {

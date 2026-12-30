@@ -151,7 +151,7 @@
   }
   .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: var(--color-gold); flex-shrink: 0; }
 
-  .section-pad { padding-block: 4.5rem; }
+  .section-pad { padding-block: 3.5rem; }
   @media (min-width: 1024px) { .section-pad { padding-block: 6.5rem; } }
 
   .section-title {
@@ -209,15 +209,17 @@
   }
   .photo-slot-inner {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: .9rem; padding: 1.5rem; text-align: center;
+    gap: .6rem; padding: 1rem; text-align: center;
   }
+  @media (min-width: 640px) { .photo-slot-inner { gap: .9rem; padding: 1.5rem; } }
   .photo-slot-icon {
     width: 3rem; height: 3rem; border-radius: 999px; border: 1px solid #4a4440;
     display: grid; place-items: center; color: var(--color-gold);
   }
   .photo-slot-label {
-    font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #a9a197;
+    font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a9a197;
   }
+  @media (min-width: 640px) { .photo-slot-label { font-size: .68rem; letter-spacing: .2em; } }
   .photo-slot-note { font-size: .75rem; color: #a9a197; line-height: 1.6; letter-spacing: .01em; max-width: 14rem; }
 
   .ambient-line {

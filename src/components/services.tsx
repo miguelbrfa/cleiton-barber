@@ -19,7 +19,7 @@ export function Services() {
           <h2 id="servicos-titulo" className="section-title on-light mb-4">
             Feito ao teu estilo.
           </h2>
-          <p className="section-lead on-light text-lg mb-8">
+          <p className="section-lead on-light text-lg mb-6 sm:mb-8">
             Consulta os nossos serviços, preços e duração.
           </p>
         </Reveal>
@@ -31,25 +31,25 @@ export function Services() {
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2 md:gap-4">
           {services.map((service, i) => {
             const isSelected = selectedService === service.name;
             return (
               <Reveal key={service.name} delay={i * 40}>
                 <article
-                  className={`flex flex-col gap-4 border bg-white/70 p-5 sm:flex-row sm:items-center sm:justify-between transition-colors ${
+                  className={`flex items-center justify-between gap-3 border bg-white/70 p-4 transition-colors sm:gap-4 sm:p-5 ${
                     isSelected ? "border-[#8a6535] bg-[#efe8dc]" : "border-[#ddd5c8]"
                   }`}
                 >
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-[1.1rem] font-bold tracking-[-0.02em] text-[#1a1815]">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-heading text-[1rem] font-bold leading-snug tracking-[-0.02em] text-[#1a1815] sm:text-[1.1rem]">
                       {service.name}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <span className="font-heading text-[1.15rem] font-bold leading-7 tracking-[-0.01em] text-[#3d352a] sm:text-[1.2rem]">
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-2 sm:gap-x-4">
+                      <span className="font-heading text-[1.05rem] font-bold leading-6 tracking-[-0.01em] text-[#3d352a] sm:text-[1.2rem] sm:leading-7">
                         {service.price}
                       </span>
-                      <span className="inline-flex items-baseline gap-2 text-[0.84rem] text-[#5f594f]">
+                      <span className="inline-flex items-baseline gap-1.5 text-[0.78rem] text-[#5f594f] sm:gap-2 sm:text-[0.84rem]">
                         <Clock size={13} className="translate-y-[1px] text-[#8a6535]" aria-hidden="true" />
                         <span>{service.duration}</span>
                       </span>
@@ -66,7 +66,7 @@ export function Services() {
                     }}
                     aria-current={isSelected ? "true" : undefined}
                     variant="outline-dark"
-                    className="min-h-11 w-full px-4 py-2 text-[0.74rem] sm:w-auto"
+                    className="min-h-11 shrink-0 px-4 py-2 text-[0.68rem] sm:min-h-11 sm:text-[0.74rem]"
                     ariaLabel={`Marcar ${service.name}`}
                   >
                     {service.bookingLabel}
