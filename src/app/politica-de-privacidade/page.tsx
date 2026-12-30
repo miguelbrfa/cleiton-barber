@@ -75,8 +75,8 @@ export default function PoliticaPage() {
           <div>
             <h2 className="font-heading text-[1.2rem] font-bold text-[#f5f1ea]">Cookies e terceiros</h2>
             <p className="mt-2">
-              Este site usa apenas armazenamento local essencial (para guardar preferências de navegação e o aviso
-              de cookies). Na secção de localização incorporamos um mapa do Google e ligações para Google Maps,
+              Este site usa apenas armazenamento local essencial (para guardar preferências de navegação).
+              Na secção de localização incorporamos um mapa do Google e ligações para Google Maps,
               Waze, Apple Maps, WhatsApp, Instagram e Setmore. Ao usares estes serviços, aplicam-se as políticas
               desses fornecedores.
             </p>

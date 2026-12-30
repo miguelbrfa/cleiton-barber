@@ -19,7 +19,6 @@ export function buildLocalBusinessJsonLd() {
     name: site.name,
     description: site.description,
     url: baseUrl,
-    image: `${baseUrl}/images/trabalhos/trabalho-01.jpg`,
     logo: `${baseUrl}/icon.png`,
     telephone: site.phoneDisplay,
     email: site.email,

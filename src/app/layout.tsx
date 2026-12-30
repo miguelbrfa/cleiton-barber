@@ -1,7 +1,6 @@
 ﻿import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import { CookieBanner } from "@/components/cookie-banner";
 import { PreferenceProvider } from "@/components/preference-context";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -59,7 +58,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <main id="conteudo">{children}</main>
           <SiteFooter />
-          <CookieBanner />
         </PreferenceProvider>
       </body>
     </html>

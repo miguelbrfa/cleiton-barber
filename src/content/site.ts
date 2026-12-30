@@ -123,12 +123,12 @@ export const works = {
   text: "Alguns dos nossos cortes e desenhos. Vê mais no Instagram.",
   instagramLabel: "Ver no Instagram",
   slots: [
-    { label: "Corte + barba", file: "/images/trabalhos/trabalho-01.jpg" },
-    { label: "Corte clássico", file: "/images/trabalhos/trabalho-02.jpg" },
-    { label: "Degradê", file: "/images/trabalhos/trabalho-03.jpg" },
-    { label: "Corte + barba", file: "/images/trabalhos/trabalho-04.jpg" },
-    { label: "Corte infantil com desenho", file: "/images/trabalhos/trabalho-05.jpg" },
-    { label: "Desenho no cabelo", file: "/images/trabalhos/trabalho-06.jpg" },
+    { label: "Corte + barba", file: "" },
+    { label: "Corte clássico", file: "" },
+    { label: "Degradê", file: "" },
+    { label: "Corte + barba", file: "" },
+    { label: "Corte infantil com desenho", file: "" },
+    { label: "Desenho no cabelo", file: "" },
   ],
 };
 
@@ -144,7 +144,7 @@ export const space = {
   title: "Conforto em cada detalhe.",
   text: "Um ambiente pensado para receber bem, com calma e atenção em cada visita.",
   imageLabel: "Interior da barbearia Cleiton Barber",
-  imageFile: "/images/espaco/espaco-01.jpg",
+  imageFile: "",
   amenities: [
     { title: "Acessibilidade", text: "Entrada acessível a pessoas em cadeira de rodas." },
     { title: "Casa de banho acessível", text: "Casa de banho acessível." },
